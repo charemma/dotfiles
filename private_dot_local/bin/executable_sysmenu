@@ -7,6 +7,18 @@ pick() {
   rofi -dmenu -i -p "$1" -theme nord
 }
 
+ui_scale_menu() {
+  local current choice
+  current=$(dconf read /org/gnome/desktop/interface/text-scaling-factor)
+  choice=$(printf '%s\n' "0.7" "0.75" "0.8" "0.85" "0.9" "1.0" "default" | pick "UI scale (now ${current:-default})") || exit 0
+  if [[ $choice == default ]]; then
+    dconf reset /org/gnome/desktop/interface/text-scaling-factor
+  else
+    dconf write /org/gnome/desktop/interface/text-scaling-factor "$choice"
+  fi
+  notify-send -t 1500 "UI scale" "$choice" || true
+}
+
 power_menu() {
   local choice
   choice=$(printf '%s\n' "Lock" "Logout" "Suspend" "Reboot" "Shutdown" | pick "Power") || exit 0
@@ -25,10 +37,11 @@ main() {
     return
   fi
   local choice
-  choice=$(printf '%s\n' "󰀻  Apps" "󰍹  Display scale" "󰕾  Audio" "󰐥  Power" | pick "Menu") || exit 0
+  choice=$(printf '%s\n' "󰀻  Apps" "󰍹  Display scale" "󰨞  UI scale" "󰕾  Audio" "󰐥  Power" | pick "Menu") || exit 0
   case $choice in
     *Apps) rofi -show drun -show-icons -theme nord ;;
     *"Display scale") display-scale menu ;;
+    *"UI scale") ui_scale_menu ;;
     *Audio) pavucontrol ;;
     *Power) power_menu ;;
   esac
