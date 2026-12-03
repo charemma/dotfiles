@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Capture with hyprshot (region, window or output) and open it in satty for
+# annotation. Usage: screenshot [region|window|output]
+set -euo pipefail
+
+readonly DIR="$HOME/Pictures/Screenshots"
+mode=${1:-region}
+mkdir -p "$DIR"
+
+hyprshot --mode "$mode" --raw --freeze \
+  | satty --filename - \
+      --output-filename "$DIR/screenshot-%Y-%m-%d_%H-%M-%S.png" \
+      --early-exit \
+      --actions-on-enter save-to-clipboard \
+      --save-after-copy \
+      --copy-command wl-copy

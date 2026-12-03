@@ -3,8 +3,8 @@
 -- Reference: https://wiki.hypr.land/configuring/
 
 local terminal = "kitty"
-local launcher = "rofi -show combi -show-icons -theme nord -font 'Hack Nerd Font Mono 16'"
-local sshMenu  = "rofi -show ssh -show-icons -theme nord -font 'Hack Nerd Font Mono 16'"
+local launcher = "rofi -show combi -show-icons -theme nord"
+local sshMenu  = "rofi -show ssh -show-icons -theme nord"
 local wallpaper = os.getenv("HOME") .. "/Pictures/Wallpapers/background.png"
 local mod = "SUPER"
 
@@ -125,8 +125,15 @@ bind(mod .. " + ESCAPE",    hl.dsp.exec_cmd("hyprlock"))
 bind(mod .. " + slash",     hl.dsp.exec_cmd("display-scale next"))
 bind(mod .. " + ALT + SPACE", hl.dsp.exec_cmd("sysmenu"))
 
--- Screenshot: select an area, annotate/save in swappy
-bind("Print", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | swappy -f -"))
+-- Screenshots (like Omarchy): hyprshot captures, satty annotates. In satty,
+-- Enter copies to the clipboard, Ctrl+S saves to ~/Pictures/Screenshots.
+local function screenshot(mode)
+    return hl.dsp.exec_cmd("screenshot " .. mode)
+end
+bind("Print",           screenshot("region"))
+bind("SHIFT + Print",   screenshot("window"))
+bind("CTRL + Print",    screenshot("output"))
+bind(mod .. " + SHIFT + S", screenshot("region"))
 
 -- Media keys (F8-F12 as in i3, plus the XF86 keys)
 local volUp   = "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"

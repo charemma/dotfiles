@@ -48,7 +48,7 @@ status() {
 
 menu() {
   local choice
-  choice=$(printf '%s\n' "${SCALES[@]}" | rofi -dmenu -i -p "Scale" -theme nord -font "Hack Nerd Font Mono 14") || exit 0
+  choice=$(printf '%s\n' "${SCALES[@]}" | rofi -dmenu -i -p "Scale" -theme nord) || exit 0
   set_scale "$choice"
 }
 

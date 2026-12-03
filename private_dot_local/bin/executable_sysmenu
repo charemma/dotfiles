@@ -4,7 +4,7 @@
 set -euo pipefail
 
 pick() {
-  rofi -dmenu -i -p "$1" -theme nord -font "Hack Nerd Font Mono 14"
+  rofi -dmenu -i -p "$1" -theme nord
 }
 
 power_menu() {
@@ -23,7 +23,7 @@ main() {
   local choice
   choice=$(printf '%s\n' "  Apps" "  Display scale" "  Audio" "  Power" | pick "Menu") || exit 0
   case $choice in
-    *Apps) rofi -show drun -show-icons -theme nord -font "Hack Nerd Font Mono 16" ;;
+    *Apps) rofi -show drun -show-icons -theme nord ;;
     *"Display scale") display-scale menu ;;
     *Audio) pavucontrol ;;
     *Power) power_menu ;;
