@@ -8,7 +8,8 @@ font_size        16.0
 font_size        11.0
 # window_decoration none
 # hide_window_decorations yes
-linux_display_server x11
+# Native Wayland under Hyprland: XWayland renders blurry at fractional scale.
+linux_display_server auto
 {{ end }}
 scrollback_lines 5000
 allow_remote_control yes

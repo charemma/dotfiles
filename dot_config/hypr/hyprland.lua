@@ -14,12 +14,33 @@ local surface = "rgb(414559)"
 
 ---- MONITOR ----
 -- 4K at the same effective size as the old Xft.dpi 156 under X11.
-hl.monitor({
-    output   = "",
-    mode     = "preferred",
-    position = "auto",
-    scale    = "1.6",
-})
+-- Super+/ cycles through the scales below (like Omarchy).
+local scales = { "1", "1.25", "1.6", "2" }
+local defaultScale = "1.6"
+
+local function setScale(output, scale)
+    hl.monitor({ output = output, mode = "preferred", position = "auto", scale = scale })
+end
+
+setScale("", defaultScale)
+
+local function cycleScale()
+    local m = hl.get_active_monitor()
+    if not m then return end
+    local next = scales[1]
+    for i, s in ipairs(scales) do
+        if math.abs(m.scale - tonumber(s)) < 0.01 then
+            next = scales[i % #scales + 1]
+            break
+        end
+    end
+    setScale(m.name, next)
+    hl.exec_cmd("notify-send -t 1500 'Display scale' '" .. next .. "x'")
+end
+
+-- XWayland apps render at 1x and Hyprland would upscale them (blurry);
+-- this hands them native pixels instead.
+hl.config({ xwayland = { force_zero_scaling = true } })
 
 ---- AUTOSTART ----
 -- hypridle runs as a systemd user service (programs.hyprland), so it is
@@ -116,6 +137,7 @@ bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 bind(mod .. " + SHIFT + C", hl.dsp.reload_config())
 bind(mod .. " + SHIFT + E", hl.dsp.exit())
 bind(mod .. " + ESCAPE",    hl.dsp.exec_cmd("hyprlock"))
+bind(mod .. " + slash",     cycleScale)
 
 -- Screenshot: select an area, annotate/save in swappy
 bind("Print", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | swappy -f -"))
