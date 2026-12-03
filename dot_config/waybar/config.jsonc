@@ -11,7 +11,7 @@
   "margin-right": 8,
   "spacing": 6,
   "modules-left": ["custom/menu", "hyprland/workspaces"],
-  "modules-center": ["clock"],
+  "modules-center": ["clock", "custom/weather"],
   "modules-right": [
     "tray",
     "custom/scale",
@@ -38,7 +38,17 @@
   "clock": {
     "format": "{:%a, %b %d   %H:%M}",
     "format-alt": "{:%d %B W%V %Y}",
-    "tooltip-format": "<tt>{calendar}</tt>"
+    // World clock: hover shows the calendar and all zones below; scrolling
+    // switches the bar to the next zone.
+    "timezones": ["Europe/Athens", "Europe/Berlin", "Etc/UTC", "America/New_York", "America/Los_Angeles", "Asia/Tokyo"],
+    "tooltip-format": "<tt>{calendar}</tt>\n\n<tt>{tz_list}</tt>",
+    "actions": { "on-scroll-up": "tz_up", "on-scroll-down": "tz_down" }
+  },
+  "custom/weather": {
+    "exec": "weather status",
+    "return-type": "json",
+    "interval": 900,
+    "on-click": "kitty --class floating-term -e weather forecast"
   },
   "custom/scale": {
     "exec": "display-scale status",

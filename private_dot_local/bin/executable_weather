@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Current weather for the waybar module, from wttr.in. Without a location
+# wttr.in guesses it from the IP; set WEATHER_LOCATION to pin one.
+#   weather status     JSON for waybar
+#   weather forecast   full forecast in the terminal
+set -euo pipefail
+
+readonly LOCATION=${WEATHER_LOCATION:-}
+readonly URL="https://wttr.in/${LOCATION}"
+readonly ICON="󰖐"
+
+status() {
+  local now tip
+  if ! now=$(curl -fsS --max-time 10 "${URL}?format=%t+%C" 2>/dev/null); then
+    printf '{"text": "", "class": "unavailable"}\n'
+    return
+  fi
+  tip=$(curl -fsS --max-time 10 "${URL}?format=%l\n%C+%t+(feels+%f)\nWind+%w,+humidity+%h\nSunrise+%S,+sunset+%s" 2>/dev/null || true)
+  tip=${tip//$'\n'/\\n}
+  printf '{"text": "%s %s", "tooltip": "%s"}\n' "$ICON" "${now%% *}" "${tip//\"/}"
+}
+
+forecast() {
+  curl -fsS "${URL}?F" | less -R
+}
+
+case ${1:-status} in
+  status) status ;;
+  forecast) forecast ;;
+  *) echo "usage: weather [status|forecast]" >&2; exit 1 ;;
+esac

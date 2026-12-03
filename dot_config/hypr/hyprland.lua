@@ -158,6 +158,13 @@ hl.window_rule({
     float = true,
 })
 hl.window_rule({
+    name  = "float-term",
+    match = { class = "^floating-term$" },
+    float = true,
+    size  = "1200 800",
+    center = true,
+})
+hl.window_rule({
     name  = "suppress-maximize-events",
     match = { class = ".*" },
     suppress_event = "maximize",
