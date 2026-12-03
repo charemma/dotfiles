@@ -7,7 +7,8 @@
 #   display-scale set N    set scale N
 set -euo pipefail
 
-readonly SCALES=("1" "1.25" "1.6" "2")
+# Values that divide 3840x2160 into whole pixels, so nothing is blurry.
+readonly SCALES=("1" "1.25" "1.5" "1.6" "1.666667" "1.875" "2")
 readonly WAYBAR_SIGNAL=11
 
 focused() {
