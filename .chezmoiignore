@@ -5,6 +5,7 @@ assets/**
 .Xresources
 .config/hypr
 .config/waybar
+.var
 .config/i3
 .config/i3status
 .config/polybar

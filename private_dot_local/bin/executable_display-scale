@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Display scale of the focused monitor under Hyprland.
+#   display-scale status   JSON for the waybar module
+#   display-scale next     step to the next scale
+#   display-scale prev     step to the previous scale
+#   display-scale menu     pick a scale through rofi
+#   display-scale set N    set scale N
+set -euo pipefail
+
+readonly SCALES=("1" "1.25" "1.6" "2")
+readonly WAYBAR_SIGNAL=11
+
+focused() {
+  hyprctl monitors -j | jq -r ".[] | select(.focused) | .$1"
+}
+
+current_index() {
+  local now i
+  now=$(focused scale)
+  for i in "${!SCALES[@]}"; do
+    if awk -v a="$now" -v b="${SCALES[$i]}" 'BEGIN { exit !((a - b) ^ 2 < 0.0001) }'; then
+      echo "$i"
+      return
+    fi
+  done
+  echo -1
+}
+
+set_scale() {
+  hyprctl repl "hl.monitor({ output = \"$(focused name)\", mode = \"preferred\", position = \"auto\", scale = \"$1\" })" >/dev/null
+  pkill -RTMIN+"$WAYBAR_SIGNAL" -x .waybar-wrapped 2>/dev/null || true
+  notify-send -t 1500 "Display scale" "${1}x"
+}
+
+step() {
+  local i n=${#SCALES[@]}
+  i=$(current_index)
+  [[ $i -lt 0 ]] && i=0
+  set_scale "${SCALES[$(( (i + $1 + n) % n ))]}"
+}
+
+status() {
+  local now
+  now=$(focused scale | awk '{ printf "%g", $1 }')
+  printf '{"text": "󰍹 %sx", "tooltip": "Display scale %sx\\nClick: next, right click: previous, middle: menu"}\n' "$now" "$now"
+}
+
+menu() {
+  local choice
+  choice=$(printf '%s\n' "${SCALES[@]}" | rofi -dmenu -i -p "Scale" -theme nord -font "Hack Nerd Font Mono 14") || exit 0
+  set_scale "$choice"
+}
+
+case ${1:-status} in
+  status) status ;;
+  next) step 1 ;;
+  prev) step -1 ;;
+  menu) menu ;;
+  set) set_scale "$2" ;;
+  *) echo "usage: display-scale [status|next|prev|menu|set N]" >&2; exit 1 ;;
+esac

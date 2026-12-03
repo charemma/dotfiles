@@ -14,8 +14,7 @@ local surface = "rgb(414559)"
 
 ---- MONITOR ----
 -- 4K at the same effective size as the old Xft.dpi 156 under X11.
--- Super+/ cycles through the scales below (like Omarchy).
-local scales = { "1", "1.25", "1.6", "2" }
+-- Super+/ and the waybar scale module step through scales (display-scale).
 local defaultScale = "1.6"
 
 local function setScale(output, scale)
@@ -23,20 +22,6 @@ local function setScale(output, scale)
 end
 
 setScale("", defaultScale)
-
-local function cycleScale()
-    local m = hl.get_active_monitor()
-    if not m then return end
-    local next = scales[1]
-    for i, s in ipairs(scales) do
-        if math.abs(m.scale - tonumber(s)) < 0.01 then
-            next = scales[i % #scales + 1]
-            break
-        end
-    end
-    setScale(m.name, next)
-    hl.exec_cmd("notify-send -t 1500 'Display scale' '" .. next .. "x'")
-end
 
 -- XWayland apps render at 1x and Hyprland would upscale them (blurry);
 -- this hands them native pixels instead.
@@ -137,7 +122,7 @@ bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 bind(mod .. " + SHIFT + C", hl.dsp.reload_config())
 bind(mod .. " + SHIFT + E", hl.dsp.exit())
 bind(mod .. " + ESCAPE",    hl.dsp.exec_cmd("hyprlock"))
-bind(mod .. " + slash",     cycleScale)
+bind(mod .. " + slash",     hl.dsp.exec_cmd("display-scale next"))
 bind(mod .. " + ALT + SPACE", hl.dsp.exec_cmd("sysmenu"))
 
 -- Screenshot: select an area, annotate/save in swappy

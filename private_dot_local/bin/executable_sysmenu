@@ -3,24 +3,8 @@
 # scale, lock and power actions, picked through rofi.
 set -euo pipefail
 
-readonly SCALES=("1" "1.25" "1.6" "2")
-
 pick() {
   rofi -dmenu -i -p "$1" -theme nord -font "Hack Nerd Font Mono 14"
-}
-
-set_scale() {
-  local output
-  output=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
-  hyprctl repl "hl.monitor({ output = \"$output\", mode = \"preferred\", position = \"auto\", scale = \"$1\" })" >/dev/null
-  notify-send -t 1500 "Display scale" "${1}x"
-}
-
-scale_menu() {
-  local current choice
-  current=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .scale')
-  choice=$(printf '%s\n' "${SCALES[@]}" | pick "Scale (now ${current})") || exit 0
-  set_scale "$choice"
 }
 
 power_menu() {
@@ -40,7 +24,7 @@ main() {
   choice=$(printf '%s\n' "  Apps" "  Display scale" "  Audio" "  Power" | pick "Menu") || exit 0
   case $choice in
     *Apps) rofi -show drun -show-icons -theme nord -font "Hack Nerd Font Mono 16" ;;
-    *"Display scale") scale_menu ;;
+    *"Display scale") display-scale menu ;;
     *Audio) pavucontrol ;;
     *Power) power_menu ;;
   esac
