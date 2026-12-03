@@ -1,72 +1,104 @@
-/* Based on Omarchy's waybar style, with the theme colours inlined
-   (Catppuccin Frappe) and Hack Nerd Font instead of JetBrainsMono. */
-@define-color background #303446;
-@define-color foreground #c6d0f5;
+/* Floating bar with rounded pills, Catppuccin Frappe colours. */
+@define-color bar      rgba(35, 38, 52, 0.92);
+@define-color pill     #414559;
+@define-color text     #c6d0f5;
+@define-color subtext  #a5adce;
+@define-color accent   #8caaee;
+@define-color crust    #232634;
 
 * {
-  background-color: @background;
-  color: @foreground;
-
+  font-family: "Hack Nerd Font", sans-serif;
+  font-size: 13px;
   border: none;
   border-radius: 0;
   min-height: 0;
-  font-family: 'Hack Nerd Font';
-  font-size: 12px;
 }
 
-.modules-left {
-  margin-left: 8px;
-}
-
-.modules-right {
-  margin-right: 8px;
-}
-
-#workspaces button {
-  all: initial;
-  padding: 0 6px;
-  margin: 0 1.5px;
-  min-width: 9px;
-}
-
-#workspaces button.empty {
-  opacity: 0.5;
-}
-
-#cpu,
-#pulseaudio,
-#language,
-#custom-scale,
-#custom-menu {
-  min-width: 12px;
-  margin: 0 7.5px;
-}
-
-#custom-menu {
-  color: #8caaee;
-  font-size: 14px;
-}
-
-#tray {
-  margin-right: 16px;
-}
-
-#network {
-  margin-right: 13px;
-}
-
-#custom-expand-icon {
-  margin-right: 18px;
+window#waybar {
+  background: @bar;
+  color: @text;
+  border-radius: 12px;
 }
 
 tooltip {
-  padding: 2px;
+  background: @crust;
+  border-radius: 8px;
+}
+
+/* Every module is a pill */
+#custom-menu,
+#workspaces,
+#clock,
+#tray,
+#custom-scale,
+#language,
+#pulseaudio,
+#cpu,
+#memory,
+#disk,
+#network,
+#session {
+  background: @pill;
+  border-radius: 10px;
+  padding: 0 12px;
+  margin: 5px 0;
+}
+
+.modules-left {
+  margin-left: 6px;
+}
+
+.modules-right {
+  margin-right: 6px;
+}
+
+#custom-menu {
+  color: @accent;
+  font-size: 18px;
+  background: transparent;
+  padding: 0 10px 0 6px;
+}
+
+#workspaces {
+  padding: 0 4px;
+}
+
+#workspaces button {
+  color: @subtext;
+  padding: 0 10px;
+  margin: 3px 1px;
+  border-radius: 8px;
+  background: transparent;
+}
+
+#workspaces button.active {
+  color: @crust;
+  background: @accent;
+}
+
+#workspaces button:hover {
+  background: rgba(140, 170, 238, 0.25);
+  box-shadow: none;
 }
 
 #clock {
-  margin-left: 8.75px;
+  font-weight: bold;
+  background: transparent;
 }
 
-.hidden {
-  opacity: 0;
+#custom-power,
+#custom-lock {
+  padding: 0 6px;
+  font-size: 14px;
+}
+
+#custom-power:hover,
+#custom-lock:hover,
+#custom-menu:hover {
+  color: @accent;
+}
+
+#pulseaudio.muted,
+#network.disconnected {
+  color: #e78284;
 }

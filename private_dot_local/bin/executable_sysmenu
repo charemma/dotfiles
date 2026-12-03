@@ -20,8 +20,12 @@ power_menu() {
 }
 
 main() {
+  if [[ ${1:-} == power ]]; then
+    power_menu
+    return
+  fi
   local choice
-  choice=$(printf '%s\n' "  Apps" "  Display scale" "  Audio" "  Power" | pick "Menu") || exit 0
+  choice=$(printf '%s\n' "󰀻  Apps" "󰍹  Display scale" "󰕾  Audio" "󰐥  Power" | pick "Menu") || exit 0
   case $choice in
     *Apps) rofi -show drun -show-icons -theme nord ;;
     *"Display scale") display-scale menu ;;
