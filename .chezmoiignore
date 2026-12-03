@@ -3,6 +3,7 @@ assets/**
 
 {{ if eq .chezmoi.os "darwin" }}
 .Xresources
+.config/hypr
 .config/i3
 .config/i3status
 .config/polybar
