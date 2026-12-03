@@ -29,7 +29,7 @@ current_index() {
 set_scale() {
   hyprctl repl "hl.monitor({ output = \"$(focused name)\", mode = \"preferred\", position = \"auto\", scale = \"$1\" })" >/dev/null
   pkill -RTMIN+"$WAYBAR_SIGNAL" -x .waybar-wrapped 2>/dev/null || true
-  notify-send -t 1500 "Display scale" "${1}x"
+  notify-send -t 1500 "Display scale" "${1}x" || true
 }
 
 step() {
