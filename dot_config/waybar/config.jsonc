@@ -1,0 +1,43 @@
+// Top bar for Hyprland, replacing the old polybar.
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "modules-left": ["custom/menu", "hyprland/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["hyprland/language", "pulseaudio", "cpu", "memory", "disk", "network", "tray"],
+
+  "custom/menu": {
+    "format": "",
+    "tooltip-format": "Menu (Super+Alt+Space)",
+    "on-click": "sysmenu"
+  },
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+  },
+  "clock": {
+    "format": "{:%a %d.%m.  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+  "hyprland/language": {
+    "format": " {short}"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": " muted",
+    "format-icons": { "default": ["", "", ""] },
+    "on-click": "pavucontrol"
+  },
+  "cpu": { "format": " {usage}%", "interval": 5 },
+  "memory": { "format": " {percentage}%", "interval": 5 },
+  "disk": { "format": " {percentage_used}%", "path": "/" },
+  "network": {
+    "format-ethernet": " {ipaddr}",
+    "format-wifi": " {essid}",
+    "format-disconnected": "offline",
+    "tooltip-format": "{ifname} {ipaddr}/{cidr}"
+  },
+  "tray": { "spacing": 8 }
+}

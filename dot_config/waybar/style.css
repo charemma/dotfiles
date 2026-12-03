@@ -1,0 +1,43 @@
+/* Catppuccin Frappe, matching the Hyprland borders. */
+* {
+  font-family: "Hack Nerd Font", sans-serif;
+  font-size: 13px;
+  border: none;
+  min-height: 0;
+}
+
+window#waybar {
+  background: rgba(48, 52, 70, 0.92);
+  color: #c6d0f5;
+}
+
+#custom-menu {
+  color: #8caaee;
+  font-size: 16px;
+  padding: 0 14px;
+}
+
+#custom-menu:hover {
+  background: #414559;
+}
+
+#workspaces button {
+  color: #a5adce;
+  padding: 0 8px;
+}
+
+#workspaces button.active {
+  color: #303446;
+  background: #8caaee;
+}
+
+#clock,
+#language,
+#pulseaudio,
+#cpu,
+#memory,
+#disk,
+#network,
+#tray {
+  padding: 0 10px;
+}

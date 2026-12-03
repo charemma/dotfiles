@@ -138,6 +138,7 @@ bind(mod .. " + SHIFT + C", hl.dsp.reload_config())
 bind(mod .. " + SHIFT + E", hl.dsp.exit())
 bind(mod .. " + ESCAPE",    hl.dsp.exec_cmd("hyprlock"))
 bind(mod .. " + slash",     cycleScale)
+bind(mod .. " + ALT + SPACE", hl.dsp.exec_cmd("sysmenu"))
 
 -- Screenshot: select an area, annotate/save in swappy
 bind("Print", hl.dsp.exec_cmd("grim -g \"$(slurp)\" - | swappy -f -"))
