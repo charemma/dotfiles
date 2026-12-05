@@ -52,26 +52,26 @@ append_previewers = [
 
 [opener]
 pdff = [
-  { run = 'zathura "$@"', desc = "zathura", block = false, for = "linux" },
-  { run = 'pdfarranger "$@"', desc = "PDF Arranger", block = false, for = "linux" },
+  { run = 'zathura-tabbed %s', desc = "zathura (tabbed)", block = false, for = "linux" },
+  { run = 'pdfarranger %s', desc = "PDF Arranger", block = false, for = "linux" },
 ]
 videof = [
-  { run = 'mpv "$@"', desc = "Mpv", block = false, for = "unix" },
-  { run = 'mplayer "$@"', desc = "Mplayer", block=false, for = "linux" },
+  { run = 'mpv %s', desc = "Mpv", block = false, for = "unix" },
+  { run = 'mplayer %s', desc = "Mplayer", block=false, for = "linux" },
 ]
 svgf = [
-  { run = 'feh "$@"', desc = "feh (view)", block = false, for = "unix" },
-  { run = 'inkscape "$@"', desc = "Inkscape (edit)", block = false, for = "unix" },
+  { run = 'feh %s', desc = "feh (view)", block = false, for = "unix" },
+  { run = 'inkscape %s', desc = "Inkscape (edit)", block = false, for = "unix" },
 ]
 imagef = [
-  { run = 'feh --auto-zoom --geometry 1280x800 "$@"', desc = "feh", block = false, for = "linux" },
-  { run = 'pinta "$@"', desc = "Pinta (edit)", block = false, for = "linux" },
+  { run = 'feh --auto-zoom --geometry 1280x800 %s', desc = "feh", block = false, for = "linux" },
+  { run = 'pinta %s', desc = "Pinta (edit)", block = false, for = "linux" },
 ]
 open = [
-   { run = 'kitty -e glow "$@"', desc = "Glow", block=false, for = "unix" },
+   { run = 'kitty -e glow %s', desc = "Glow", block=false, for = "unix" },
 ]
 officef = [
-  { run = 'libreoffice "$@"', desc = "LibreOffice", block = false, for = "unix" },
+  { run = 'libreoffice %s', desc = "LibreOffice", block = false, for = "unix" },
 ]
 
 
