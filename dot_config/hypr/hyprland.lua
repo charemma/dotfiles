@@ -94,6 +94,11 @@ bind(mod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
 bind(mod .. " + E",             hl.dsp.layout("togglesplit"))
 bind(mod .. " + T",             hl.dsp.exec_cmd("focus-or-run thunar thunar"))
 
+-- Window groups (tabs): zathura-tabbed puts PDFs into one group.
+bind(mod .. " + G",             hl.dsp.group.toggle())
+bind(mod .. " + TAB",           hl.dsp.group.next())
+bind(mod .. " + SHIFT + TAB",   hl.dsp.group.prev())
+
 -- Focus and move: i3 uses j/k/l/; for left/down/up/right, plus arrows.
 local directions = {
     { "J", "left" }, { "K", "down" }, { "L", "up" }, { "semicolon", "right" },

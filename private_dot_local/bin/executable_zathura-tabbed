@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Open PDFs in zathura as tabs of one Hyprland window group instead of one
+# window each. If a zathura window exists, focus it, make sure it is a group
+# and open the new file next to it; Hyprland puts a new window into the
+# focused group (group:auto_group). Usage: zathura-tabbed <file>...
+set -euo pipefail
+
+readonly CLASS="org.pwmt.zathura"
+
+zathura_address=$(hyprctl clients -j \
+  | jq -r --arg class "$CLASS" '[.[] | select(.class == $class)][0].address // empty')
+
+if [[ -n $zathura_address ]]; then
+  hyprctl dispatch "hl.dsp.focus({ window = \"address:${zathura_address}\" })" >/dev/null
+  is_grouped=$(hyprctl activewindow -j | jq '.grouped | length > 0')
+  if [[ $is_grouped == false ]]; then
+    hyprctl dispatch "hl.dsp.group.toggle()" >/dev/null
+  fi
+fi
+
+exec zathura "$@"
