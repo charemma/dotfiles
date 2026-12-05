@@ -92,6 +92,7 @@ bind(mod .. " + W",             hl.dsp.window.close())
 bind(mod .. " + F",             hl.dsp.window.fullscreen())
 bind(mod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
 bind(mod .. " + E",             hl.dsp.layout("togglesplit"))
+bind(mod .. " + T",             hl.dsp.exec_cmd("focus-or-run thunar thunar"))
 
 -- Focus and move: i3 uses j/k/l/; for left/down/up/right, plus arrows.
 local directions = {
@@ -160,6 +161,13 @@ hl.window_rule({
 hl.window_rule({
     name  = "float-term",
     match = { class = "^floating-term$" },
+    float = true,
+    size  = "1200 800",
+    center = true,
+})
+hl.window_rule({
+    name  = "float-file-manager",
+    match = { class = "^(thunar|xdg-desktop-portal-gtk)$" },
     float = true,
     size  = "1200 800",
     center = true,
