@@ -89,6 +89,8 @@ bind(mod .. " + SHIFT + V",     hl.dsp.exec_cmd("pavucontrol"))
 
 bind(mod .. " + SHIFT + Q",     hl.dsp.window.close())
 bind(mod .. " + W",             hl.dsp.window.close())
+-- xkill equivalent: click a window to kill it, Esc cancels.
+bind(mod .. " + SHIFT + X",     hl.dsp.exec_cmd("hyprctl kill"))
 bind(mod .. " + F",             hl.dsp.window.fullscreen())
 bind(mod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
 bind(mod .. " + E",             hl.dsp.layout("togglesplit"))
